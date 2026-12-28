@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starline Bastion 星链防线 · v2.1.0 (Hotfix Verified)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge badge-fixed">v2.1.0 Hotfix</span>
+        <h1>Starline Bastion 星链防线</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>场景</span><strong id="hud-scene">scene_01</strong></div>
+        <div class="stat"><span>金币</span><strong id="hud-gold">120</strong></div>
+        <div class="stat"><span>星晶</span><strong id="hud-gems">100</strong></div>
+        <div class="stat"><span>SSR保底</span><strong id="hud-pity">0/50</strong></div>
+        <div class="stat"><span>生命</span><strong id="hud-lives">10/10</strong></div>
+        <div class="stat"><span>星级</span><strong id="hud-stars">☆☆☆</strong></div>
+        <div class="stat"><span>状态</span><strong id="hud-status">playing</strong></div>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="panel">
+        <h2>商业化关卡场景（12 关）</h2>
+        <select id="scene-select" aria-label="选择场景"></select>
+        <p id="scene-desc" class="muted"></p>
+        <h2>战术与商业化操作</h2>
+        <div class="btn-grid">
+          <button id="btn-buy-s1">建塔 S1 (80G)</button>
+          <button id="btn-upgrade-s1">升级 S1 (120G)</button>
+          <button id="btn-sell-s1">出售 S1 (70%)</button>
+          <button id="btn-wave-1x" class="primary">开波 1x</button>
+          <button id="btn-wave-3x">倍速 3x</button>
+          <button id="btn-pause">暂停 5s</button>
+          <button id="btn-gacha">十连补给 (1600💎)</button>
+          <button id="btn-pass">领通行证 (+200💎)</button>
+          <button id="btn-hit-boss">攻击首领 (25ATK)</button>
+        </div>
+        <div id="banner" class="banner" role="status">Starline Bastion v2.1.0 热修版：15 项商业化与战斗缺陷已全部闭环修复。</div>
+      </aside>
+      <section class="stage">
+        <canvas id="board" width="760" height="500" aria-label="Starline Bastion 战场"></canvas>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
