@@ -1,0 +1,309 @@
+{
+  "dataset": "01_player_evaluations",
+  "game_title": "Starline Bastion 星链防线",
+  "total_records": 15,
+  "personas_covered": ["first_day_novice", "f2p_longterm", "mid_high_spender_sim", "hardcore_strategy", "mobile_touch"],
+  "scoring_scale": {
+    "min": 1,
+    "max": 5,
+    "dimensions": [
+      "onboarding_clarity",
+      "core_loop_satisfaction",
+      "controls_responsiveness",
+      "economy_monetization_fairness",
+      "difficulty_pacing",
+      "retention_replayability"
+    ]
+  },
+  "records": [
+    {
+      "record_id": "EVAL-01",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_01",
+      "level_seed": "SB-01-5101",
+      "timestamp_ms": 14200,
+      "persona": "first_day_novice",
+      "severity": "P0",
+      "session_duration_ms": 58000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 4, "controls_responsiveness": 2, "economy_monetization_fairness": 3, "difficulty_pacing": 4, "retention_replayability": 3 },
+      "overall_score": 3.17,
+      "summary": "首关建塔反馈直观，但双击建塔 S1 直接双扣金币跌成 -40，严重打击新手信任感。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_01", "timestamp_ms": 8400, "observation": "在 30ms 内连续双击 S1 建塔按钮后只造出一座激光塔，但金币从 120 扣成 -40，未做防抖和余额下限保护。" },
+        { "build_version": "v2.0.0", "scene_id": "scene_01", "timestamp_ms": 14200, "observation": "首关 3 个敌兵 1x 速度推进节奏舒缓，新手 1 分钟内即可读懂核心循环。" }
+      ],
+      "recommendation": "对所有消耗型按钮增加原子槽位锁与 150ms 防抖，杜绝负数货币。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-02",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_02",
+      "level_seed": "SB-02-5208",
+      "timestamp_ms": 22600,
+      "persona": "f2p_longterm",
+      "severity": "P0",
+      "session_duration_ms": 74000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 3, "controls_responsiveness": 3, "economy_monetization_fairness": 4, "difficulty_pacing": 3, "retention_replayability": 3 },
+      "overall_score": 3.33,
+      "summary": "日常刷资源习惯切 3x 倍速，结果在刷怪边界切速直接漏刷一半敌兵，导致掉落结算偏低。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_02", "timestamp_ms": 22600, "observation": "波次边界点击 3x 倍速后本应出 4 个敌兵实际仅刷出 2 个，missedSpawns=2，长线零氪玩家扫荡体验受损。" }
+      ],
+      "recommendation": "使用固定步长逻辑累加器解耦倍速渲染与刷怪计时。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-03",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_03",
+      "level_seed": "SB-03-5314",
+      "timestamp_ms": 31800,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "session_duration_ms": 96000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 3, "controls_responsiveness": 3, "economy_monetization_fairness": 4, "difficulty_pacing": 4, "retention_replayability": 3 },
+      "overall_score": 3.5,
+      "summary": "战术暂停原本是微操精髓，但暂停期间技能冷却竟然继续倒数归零，沦为无限白嫖技能漏洞。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_03", "timestamp_ms": 31800, "observation": "暂停 5 秒后技能冷却直接从 5s 归零（cooldownLeaked=true），彻底破坏高难关竞速榜公平性。" }
+      ],
+      "recommendation": "暂停态下将战斗时间缩放系数设为 0，统一冻结敌兵与技能冷却计时器。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-04",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_04",
+      "level_seed": "SB-04-5422",
+      "timestamp_ms": 40500,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "session_duration_ms": 112000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 3, "controls_responsiveness": 4, "economy_monetization_fairness": 2, "difficulty_pacing": 3, "retention_replayability": 3 },
+      "overall_score": 3.17,
+      "summary": "出售满级炮塔竟然 100% 全额退款，使站位决策零试错成本，策略深度被严重稀释。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_04", "timestamp_ms": 40500, "observation": "80G 建造 + 120G 升级共花 200G，出售后竟退还 200G 而非公告的 70%（140G），局内经济规划失真。" }
+      ],
+      "recommendation": "严格按 70% 折旧率返还并在出售按钮明示“出售 (70%)”。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-05",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_05",
+      "level_seed": "SB-05-5539",
+      "timestamp_ms": 52900,
+      "persona": "mid_high_spender_sim",
+      "severity": "P0",
+      "session_duration_ms": 135000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 3, "controls_responsiveness": 4, "economy_monetization_fairness": 1, "difficulty_pacing": 4, "retention_replayability": 2 },
+      "overall_score": 2.83,
+      "summary": "商业化最致命红线：十连补给仅出 SR 就把 50 抽 SSR 保底计数清零，付费玩家会直接投诉退款。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_05", "timestamp_ms": 52900, "observation": "消耗 1600 星晶抽十连未出 SSR（仅含保底 SR），顶部保底显示仍为 0/50 而非 10/50，存在严重商业合规风险。" }
+      ],
+      "recommendation": "仅在出货 SSR 时重置 50 抽保底计数，并将 HUD 文案明确为“SSR保底”。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-06",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_06",
+      "level_seed": "SB-06-5641",
+      "timestamp_ms": 37400,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "session_duration_ms": 88000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 3, "controls_responsiveness": 2, "economy_monetization_fairness": 4, "difficulty_pacing": 4, "retention_replayability": 3 },
+      "overall_score": 3.17,
+      "summary": "竖屏 390x844 下底部商店栏与开波按钮重叠，手机单手玩很容易误触开波导致还没造塔就出怪。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_06", "timestamp_ms": 37400, "observation": "切换 390x844 (dpr=2) 视口后 hudOverlap=true，底部建筑栏与开波热区发生重叠。" }
+      ],
+      "recommendation": "在 <480px 断点将按钮网格折叠为两列紧凑流式布局，保持 >=8px 安全间距。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-07",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_07",
+      "level_seed": "SB-07-5758",
+      "timestamp_ms": 4800,
+      "persona": "f2p_longterm",
+      "severity": "P0",
+      "session_duration_ms": 42000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 2, "controls_responsiveness": 2, "economy_monetization_fairness": 3, "difficulty_pacing": 3, "retention_replayability": 2 },
+      "overall_score": 2.5,
+      "summary": "本地存档写入半截崩溃后再次进游戏直接 SyntaxError 卡死在启动页，零氪老号无法降级进入。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_07", "timestamp_ms": 4800, "observation": "读取截断 JSON 存档触发 bootStatus=crashed (SyntaxError)，缺少自动回退默认档案或云端拉取机制。" }
+      ],
+      "recommendation": "对 localStorage 反序列化做 try/catch 降级恢复默认档案，保证 0 启动白屏。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-08",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_08",
+      "level_seed": "SB-08-5862",
+      "timestamp_ms": 48200,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "session_duration_ms": 104000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 2, "controls_responsiveness": 3, "economy_monetization_fairness": 3, "difficulty_pacing": 3, "retention_replayability": 3 },
+      "overall_score": 3.0,
+      "summary": "激战正酣时趁炮塔刚开完火点击升级，结果升到 2 级后 DPS 居然变成 0，直接把防线打穿。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_08", "timestamp_ms": 48200, "observation": "midCooldown=true 状态下升级激光塔花费 120G，但面板有效 DPS 跌至 0 而非 45。" }
+      ],
+      "recommendation": "升级时直接写入目标等级数值并清除旧冷却脏标记。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-09",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_09",
+      "level_seed": "SB-09-5973",
+      "timestamp_ms": 59300,
+      "persona": "mid_high_spender_sim",
+      "severity": "P0",
+      "session_duration_ms": 95000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 4, "controls_responsiveness": 3, "economy_monetization_fairness": 1, "difficulty_pacing": 4, "retention_replayability": 3 },
+      "overall_score": 3.17,
+      "summary": "赛季通行证领奖动画期间连点两次居然领到双份 400 星晶，属于高危线上刷钻事故。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_09", "timestamp_ms": 59300, "observation": "对 Tier 1 通行证在动画帧内连续点击两次领取，gems 由 0 涨至 400，duplicateClaimCount=1。" }
+      ],
+      "recommendation": "领取接口与本地状态机均采用档位级幂等锁，二次点击恒为无操作。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-10",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "SB-10-6084",
+      "timestamp_ms": 71500,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "session_duration_ms": 148000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 2, "controls_responsiveness": 4, "economy_monetization_fairness": 2, "difficulty_pacing": 2, "retention_replayability": 3 },
+      "overall_score": 2.67,
+      "summary": "第 10 关重甲首领护甲 40 高于 1 级塔 25 攻击，打一发居然给首领回血 15 点，同时高金币利息未封顶导致滚雪球失控。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_10", "timestamp_ms": 62100, "observation": "用 25 ATK 攻击 40 护甲首领，Boss HP 从 1000 反升至 1015（negativeDamageHeal=true）。" },
+        { "build_version": "v2.0.0", "scene_id": "scene_10", "timestamp_ms": 71500, "observation": "持有高额金币通关后利息直接发放超 50G 上限（实发 120G），后期经济彻底膨胀。" }
+      ],
+      "recommendation": "伤害公式强制下限 >=1，波次利息严格封顶 50G。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-11",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_11",
+      "level_seed": "SB-11-6190",
+      "timestamp_ms": 83400,
+      "persona": "mobile_touch",
+      "severity": "P0",
+      "session_duration_ms": 126000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 3, "controls_responsiveness": 2, "economy_monetization_fairness": 3, "difficulty_pacing": 3, "retention_replayability": 3 },
+      "overall_score": 2.83,
+      "summary": "暗夜磁暴关的 -20% 射程减益切回第 3 关后竟然还留着，且快速拖拽居然能把炮塔直接插在怪行进路径上。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_11", "timestamp_ms": 77100, "observation": "快速拖拽建塔至路径格 P1 绕过了路径占用校验，pathBlockedInvalid=true。" },
+        { "build_version": "v2.0.0", "scene_id": "scene_11", "timestamp_ms": 83400, "observation": "从 scene_11 切回 scene_03 后 rangeMultiplier 仍残留为 0.8，导致常规关变相变难。" }
+      ],
+      "recommendation": "建塔严格校验白名单合法槽位，切关强制以目标关卡配置覆盖环境倍率。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-12",
+      "record_type": "player_evaluation",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_12",
+      "level_seed": "SB-12-6299",
+      "timestamp_ms": 94100,
+      "persona": "first_day_novice",
+      "severity": "P0",
+      "session_duration_ms": 152000,
+      "scores": { "onboarding_clarity": 3, "core_loop_satisfaction": 2, "controls_responsiveness": 3, "economy_monetization_fairness": 3, "difficulty_pacing": 3, "retention_replayability": 2 },
+      "overall_score": 2.67,
+      "summary": "终关满血 10/10 过关竟然只判 2 星，而且结算瞬间点重玩直接把关卡状态搞成 desynced 异常。",
+      "anchored_remarks": [
+        { "build_version": "v2.0.0", "scene_id": "scene_12", "timestamp_ms": 90200, "observation": "10/10 无伤通关仅获得 2 星，新手根本无法凑齐章节满星奖励宝箱。" },
+        { "build_version": "v2.0.0", "scene_id": "scene_12", "timestamp_ms": 94100, "observation": "在结算动画帧内点击重试触发 status=desynced 与 victoryStateCorrupted=true。" }
+      ],
+      "recommendation": "满星条件改为 lives >= maxLives，结算窗口加原子锁定直至确认弹窗。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-13",
+      "record_type": "player_evaluation",
+      "build_version": "v2.1.0",
+      "scene_id": "scene_05",
+      "level_seed": "SB-05-5539",
+      "timestamp_ms": 36200,
+      "persona": "mid_high_spender_sim",
+      "severity": "P3",
+      "session_duration_ms": 88000,
+      "scores": { "onboarding_clarity": 5, "core_loop_satisfaction": 4, "controls_responsiveness": 5, "economy_monetization_fairness": 5, "difficulty_pacing": 4, "retention_replayability": 5 },
+      "overall_score": 4.67,
+      "summary": "v2.1.0 热修后抽卡与通行证体验完全达到商业上线标准：SSR 保底进度透明准确且防连点双领彻底生效。",
+      "anchored_remarks": [
+        { "build_version": "v2.1.0", "scene_id": "scene_05", "timestamp_ms": 36200, "observation": "十连仅出 SR 后顶部“SSR保底”准确递增至 10/50，消除付费信任顾虑。" }
+      ],
+      "recommendation": "后续可在抽卡页补充历史 50 抽明细记录弹窗提升合规透明度。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-14",
+      "record_type": "player_evaluation",
+      "build_version": "v2.1.0",
+      "scene_id": "scene_10",
+      "level_seed": "SB-10-6084",
+      "timestamp_ms": 51400,
+      "persona": "f2p_longterm",
+      "severity": "P3",
+      "session_duration_ms": 118000,
+      "scores": { "onboarding_clarity": 4, "core_loop_satisfaction": 5, "controls_responsiveness": 5, "economy_monetization_fairness": 5, "difficulty_pacing": 4, "retention_replayability": 5 },
+      "overall_score": 4.67,
+      "summary": "v2.1.0 经济与数值曲线回归稳定：护甲最低 1 点保底伤害符合直觉，利息严格 50G 封顶，零氪通关节奏舒适。",
+      "anchored_remarks": [
+        { "build_version": "v2.1.0", "scene_id": "scene_10", "timestamp_ms": 51400, "observation": "1 级塔打 40 护甲首领稳定扣 1 点血不回血，波次结算利息精确封顶 50G。" }
+      ],
+      "recommendation": "建议在第 10 关前新增高护甲机制图标提示，引导零氪提前升级脉冲破甲塔。",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "EVAL-15",
+      "record_type": "player_evaluation",
+      "build_version": "v2.1.0",
+      "scene_id": "scene_12",
+      "level_seed": "SB-12-6299",
+      "timestamp_ms": 68900,
+      "persona": "first_day_novice",
+      "severity": "P3",
+      "session_duration_ms": 115000,
+      "scores": { "onboarding_clarity": 5, "core_loop_satisfaction": 5, "controls_responsiveness": 5, "economy_monetization_fairness": 4, "difficulty_pacing": 4, "retention_replayability": 5 },
+      "overall_score": 4.67,
+      "summary": "v2.1.0 终关完整回归零瑕疵：满血稳拿 3 星、结算并发重玩安全锁定，全 12 关达到可商业化买量投放水准。",
+      "anchored_remarks": [
+        { "build_version": "v2.1.0", "scene_id": "scene_12", "timestamp_ms": 68900, "observation": "10/10 生命通关准确授予 ★★★，连续点击重玩无状态损坏，整体体验流畅可信。" }
+      ],
+      "recommendation": "建议增加每日无尽排行榜与通关阵容一键复制功能以拉升次日与七日留存。",
+      "fix_verified_in": "v2.1.0"
+    }
+  ]
+}
