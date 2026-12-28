@@ -1,0 +1,253 @@
+{
+  "game_title": "Starline Bastion 星链防线",
+  "game_slug": "starline-bastion-td",
+  "genre": "commercial_strategy_tower_defense",
+  "builds": ["v2.0.0", "v2.1.0"],
+  "total_scenes": 12,
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "title": "前哨部署 · 双击扣费边界",
+      "difficulty_tier": "onboarding",
+      "level_seed": "SB-01-5101",
+      "starting_gold": 120,
+      "starting_gems": 100,
+      "max_lives": 10,
+      "wave_enemies": 3,
+      "enemy_hp": 100,
+      "enemy_armor": 0,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_02",
+      "title": "星轨提速 · 倍速刷怪临界",
+      "difficulty_tier": "onboarding",
+      "level_seed": "SB-02-5208",
+      "starting_gold": 150,
+      "starting_gems": 100,
+      "max_lives": 10,
+      "wave_enemies": 4,
+      "enemy_hp": 110,
+      "enemy_armor": 0,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 5, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "laser", "dt_ms": 200},
+        {"type": "run_wave", "speed": 3}
+      ]
+    },
+    {
+      "scene_id": "scene_03",
+      "title": "战术暂停 · 技能冷却冻结",
+      "difficulty_tier": "early",
+      "level_seed": "SB-03-5314",
+      "starting_gold": 180,
+      "starting_gems": 150,
+      "max_lives": 10,
+      "wave_enemies": 4,
+      "enemy_hp": 120,
+      "enemy_armor": 2,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "pulse", "dt_ms": 200},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_04",
+      "title": "拆建回收 · 经济折旧平衡",
+      "difficulty_tier": "early",
+      "level_seed": "SB-04-5422",
+      "starting_gold": 250,
+      "starting_gems": 150,
+      "max_lives": 10,
+      "wave_enemies": 5,
+      "enemy_hp": 130,
+      "enemy_armor": 3,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_05",
+      "title": "军备补给 · 十连保底计数",
+      "difficulty_tier": "mid",
+      "level_seed": "SB-05-5539",
+      "starting_gold": 220,
+      "starting_gems": 1600,
+      "max_lives": 10,
+      "wave_enemies": 5,
+      "enemy_hp": 140,
+      "enemy_armor": 4,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_06",
+      "title": "竖屏指挥 · 移动端热区布局",
+      "difficulty_tier": "mid",
+      "level_seed": "SB-06-5641",
+      "starting_gold": 240,
+      "starting_gems": 200,
+      "max_lives": 10,
+      "wave_enemies": 5,
+      "enemy_hp": 150,
+      "enemy_armor": 5,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 5, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "pulse", "dt_ms": 200},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_07",
+      "title": "离线档案 · 本地存档容错",
+      "difficulty_tier": "mid",
+      "level_seed": "SB-07-5758",
+      "starting_gold": 240,
+      "starting_gems": 200,
+      "max_lives": 10,
+      "wave_enemies": 6,
+      "enemy_hp": 155,
+      "enemy_armor": 5,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_08",
+      "title": "火控升阶 · 攻击冷却中升级",
+      "difficulty_tier": "mid",
+      "level_seed": "SB-08-5862",
+      "starting_gold": 280,
+      "starting_gems": 250,
+      "max_lives": 10,
+      "wave_enemies": 6,
+      "enemy_hp": 165,
+      "enemy_armor": 6,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_09",
+      "title": "赛季通行证 · 领奖幂等锁",
+      "difficulty_tier": "advanced",
+      "level_seed": "SB-09-5973",
+      "starting_gold": 280,
+      "starting_gems": 0,
+      "max_lives": 10,
+      "wave_enemies": 6,
+      "enemy_hp": 170,
+      "enemy_armor": 8,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_10",
+      "title": "重甲首领 · 护甲下限与利息封顶",
+      "difficulty_tier": "advanced",
+      "level_seed": "SB-10-6084",
+      "starting_gold": 1200,
+      "starting_gems": 300,
+      "max_lives": 10,
+      "wave_enemies": 1,
+      "enemy_hp": 1000,
+      "enemy_armor": 40,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S2"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_11",
+      "title": "暗夜磁暴 · 射程减益与路径校验",
+      "difficulty_tier": "expert",
+      "level_seed": "SB-11-6190",
+      "starting_gold": 320,
+      "starting_gems": 350,
+      "max_lives": 10,
+      "wave_enemies": 7,
+      "enemy_hp": 180,
+      "enemy_armor": 10,
+      "range_multiplier": 0.8,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "laser", "dt_ms": 200},
+        {"type": "run_wave", "speed": 1}
+      ]
+    },
+    {
+      "scene_id": "scene_12",
+      "title": "星链终战 · 满血三星与结算并发",
+      "difficulty_tier": "expert",
+      "level_seed": "SB-12-6299",
+      "starting_gold": 400,
+      "starting_gems": 500,
+      "max_lives": 10,
+      "wave_enemies": 8,
+      "enemy_hp": 190,
+      "enemy_armor": 12,
+      "range_multiplier": 1.0,
+      "build_slots": [{"id": "S1", "x": 2, "y": 2, "path": false}, {"id": "S2", "x": 4, "y": 2, "path": false}],
+      "blocked_slots": [{"id": "P1", "x": 3, "y": 3, "path": true}],
+      "expected_win_sequence": [
+        {"type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S1"},
+        {"type": "buy_tower", "slotId": "S2", "towerType": "pulse", "dt_ms": 200},
+        {"type": "upgrade_tower", "slotId": "S2"},
+        {"type": "run_wave", "speed": 1}
+      ]
+    }
+  ]
+}

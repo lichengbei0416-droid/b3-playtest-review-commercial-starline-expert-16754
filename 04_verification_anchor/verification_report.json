@@ -1,0 +1,311 @@
+{
+  "verified_at_utc": "2026-12-28T01:20:57.654Z",
+  "node_version": "v26.13.1",
+  "platform": "win32-x64",
+  "pack_root": "b3-playtest-review-commercial-starline-expert-16754",
+  "checks": {
+    "schema": {
+      "passed": true,
+      "missing_files": 0,
+      "total_records": 45,
+      "valid_records": "45/45",
+      "breakdown": {
+        "evaluations": 15,
+        "issues": 15,
+        "bug_reports": 15
+      },
+      "scene_reference_hit_rate": "100%",
+      "errors": []
+    },
+    "repro": {
+      "passed": true,
+      "v2_0_0_bugs_reproduced": "15/15",
+      "v2_1_0_bugs_fixed": "15/15",
+      "v2_1_0_scenes_solvable_3star": "12/12",
+      "bug_results": [
+        {
+          "record_id": "BUG-01",
+          "scene_id": "scene_01",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-02",
+          "scene_id": "scene_02",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-03",
+          "scene_id": "scene_03",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-04",
+          "scene_id": "scene_04",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-05",
+          "scene_id": "scene_05",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-06",
+          "scene_id": "scene_06",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-07",
+          "scene_id": "scene_07",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-08",
+          "scene_id": "scene_08",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-09",
+          "scene_id": "scene_09",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-10",
+          "scene_id": "scene_10",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-11",
+          "scene_id": "scene_10",
+          "severity": "P2",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-12",
+          "scene_id": "scene_11",
+          "severity": "P1",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-13",
+          "scene_id": "scene_11",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-14",
+          "scene_id": "scene_12",
+          "severity": "P2",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        },
+        {
+          "record_id": "BUG-15",
+          "scene_id": "scene_12",
+          "severity": "P0",
+          "v2_0_0_reproduced": true,
+          "v2_1_0_fixed": true,
+          "passed": true,
+          "detail_v2_0_0": "ok",
+          "detail_v2_1_0": "ok"
+        }
+      ],
+      "level_solvability": [
+        {
+          "scene_id": "scene_01",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_02",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_03",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_04",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_05",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_06",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_07",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_08",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_09",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_10",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_11",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_12",
+          "status": "won",
+          "stars": 3,
+          "passed": true
+        }
+      ]
+    },
+    "compliance": {
+      "passed": true,
+      "external_urls": 0,
+      "pii_matches": 0,
+      "external_url_hits": [],
+      "pii_hits": []
+    },
+    "chromium_browser_runtime": {
+      "passed": true,
+      "browser_engine": "Chromium (via Tabbit Playwright)",
+      "builds": {
+        "v2.0.0": {
+          "entry": "04_verification_anchor/builds/v2.0.0/index.html",
+          "console_errors": 0,
+          "page_errors": 0,
+          "http_4xx_5xx": 0,
+          "canvas": {
+            "height": 500,
+            "nonZeroAlphaPixels": 78024,
+            "width": 760
+          },
+          "live_ui_checks": {
+            "bug01_scene01_double_buy_gold": "-40",
+            "bug05_scene05_gacha_pity": "0/50",
+            "bug10_scene10_boss_hit": {
+              "bossHp": 1015,
+              "negativeDamageHeal": true
+            }
+          }
+        },
+        "v2.1.0": {
+          "entry": "04_verification_anchor/builds/v2.1.0/index.html",
+          "console_errors": 0,
+          "page_errors": 0,
+          "http_4xx_5xx": 0,
+          "canvas": {
+            "height": 500,
+            "nonZeroAlphaPixels": 80324,
+            "width": 760
+          },
+          "live_ui_checks": {
+            "bug01_scene01_double_buy_gold": "40",
+            "bug05_scene05_gacha_pity": "10/50",
+            "bug10_scene10_boss_hit": {
+              "bossHp": 999,
+              "negativeDamageHeal": false
+            }
+          }
+        }
+      },
+      "screenshots_saved": {
+        "v2.0.0_scene01_double_charge.png": 70293,
+        "v2.0.0_scene10_boss_heal.png": 67128,
+        "v2.1.0_scene01_fixed.png": 73188,
+        "v2.1.0_scene10_fixed.png": 70113
+      }
+    }
+  },
+  "overall_passed": true
+}
