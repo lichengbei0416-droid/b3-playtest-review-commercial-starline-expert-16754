@@ -187,6 +187,7 @@ if (runCompliance) {
   ];
   function walk(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === ".git") continue;
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) walk(full);
       else {
