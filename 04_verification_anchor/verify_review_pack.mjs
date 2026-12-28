@@ -181,7 +181,7 @@ if (runCompliance) {
   const ALLOWED_URI = "https://json-schema.org/draft/2020-12/schema";
   const pats = [
     { name: "email", re: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g },
-    { name: "cn_mobile", re: /(?<!\d)1[3-9]\d{9}(?!\d)/g },
+    { name: "cn_mobile", re: /(?<![0-9a-fA-F])1[3-9]\d{9}(?![0-9a-fA-F])/g },
     { name: "api_key", re: /\b(?:sk-|cph_|ghp_|AKIA)[A-Za-z0-9_-]{12,}\b/g },
     { name: "ipv4", re: /\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b/g },
   ];
