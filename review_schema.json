@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:starline-bastion:playtest-review-schema:2.0.0",
+  "title": "Starline Bastion B3 Commercial Game Playtest Review Record Schema",
+  "description": "Strict schema validating 15 commercial player evaluations, 15 UX/economy/balance issues, and 15 deterministic bug reproduction reports anchored to build_version and scene_id.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "build_version",
+    "scene_id",
+    "level_seed",
+    "timestamp_ms",
+    "persona",
+    "severity",
+    "fix_verified_in"
+  ],
+  "properties": {
+    "record_id": { "type": "string", "pattern": "^(EVAL|ISS|BUG)-[0-9]{2}$" },
+    "record_type": { "type": "string", "enum": ["player_evaluation", "ux_balance_issue", "bug_repro"] },
+    "build_version": { "type": "string", "enum": ["v2.0.0", "v2.1.0"] },
+    "scene_id": { "type": "string", "pattern": "^scene_(0[1-9]|1[0-2])$" },
+    "level_seed": { "type": "string", "pattern": "^SB-(0[1-9]|1[0-2])-[0-9]{4}$" },
+    "timestamp_ms": { "type": "integer", "minimum": 0 },
+    "persona": {
+      "type": "string",
+      "enum": ["first_day_novice", "f2p_longterm", "mid_high_spender_sim", "hardcore_strategy", "mobile_touch"]
+    },
+    "severity": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+    "fix_verified_in": { "type": "string", "enum": ["v2.1.0"] },
+    "session_duration_ms": { "type": "integer", "minimum": 1000 },
+    "scores": {
+      "type": "object",
+      "required": [
+        "onboarding_clarity",
+        "core_loop_satisfaction",
+        "controls_responsiveness",
+        "economy_monetization_fairness",
+        "difficulty_pacing",
+        "retention_replayability"
+      ]
+    },
+    "overall_score": { "type": "number", "minimum": 1, "maximum": 5 },
+    "summary": { "type": "string", "minLength": 10 },
+    "anchored_remarks": { "type": "array", "minItems": 1 },
+    "recommendation": { "type": "string", "minLength": 5 },
+    "step_index": { "type": "integer", "minimum": 0 },
+    "category": { "type": "string", "minLength": 3 },
+    "title": { "type": "string", "minLength": 5 },
+    "root_cause": { "type": "string", "minLength": 10 },
+    "player_impact": { "type": "string", "minLength": 10 },
+    "quantitative_redesign": { "type": "string", "minLength": 10 },
+    "repro_steps": { "type": "array", "minItems": 2 },
+    "input_sequence": { "type": "array", "minItems": 2 },
+    "expected_state": { "type": "object" },
+    "actual_state": { "type": "object" },
+    "root_cause_code_ref": { "type": "string", "minLength": 5 }
+  }
+}
