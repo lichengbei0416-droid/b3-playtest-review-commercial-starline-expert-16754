@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #0a0f1d; color: #e2e8f0; }
+.shell { max-width: 1180px; margin: 0 auto; padding: 14px; }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: #141d31; border: 1px solid #263654; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 18px; }
+.badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-base { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+.hud { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat { background: #0d1526; border: 1px solid #25344f; border-radius: 8px; padding: 5px 9px; min-width: 72px; }
+.stat span { display: block; font-size: 11px; color: #94a3b8; }
+.stat strong { font-size: 13px; color: #f8fafc; }
+.workspace { display: grid; grid-template-columns: 300px 1fr; gap: 14px; margin-top: 14px; }
+.panel { background: #141d31; border: 1px solid #263654; border-radius: 12px; padding: 14px; }
+.panel h2 { margin: 0 0 8px; font-size: 14px; color: #93c5fd; }
+select, button { font: inherit; font-size: 13px; color: #f8fafc; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+select { width: 100%; margin-bottom: 8px; }
+button:hover { background: #2d3d56; }
+button.primary { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+.btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.muted { font-size: 12px; color: #94a3b8; margin: 0 0 12px; line-height: 1.45; }
+.banner { margin-top: 12px; padding: 10px; border-radius: 8px; background: #0d1526; border: 1px solid #334155; font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+.stage { background: #0f172a; border: 1px solid #263654; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+canvas { display: block; max-width: 100%; height: auto; border-radius: 8px; background: #070b15; }
+@media (max-width: 820px) { .workspace { grid-template-columns: 1fr; } }
