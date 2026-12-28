@@ -1,0 +1,390 @@
+{
+  "dataset": "03_bug_repros",
+  "game_title": "Starline Bastion 星链防线",
+  "total_records": 15,
+  "records": [
+    {
+      "record_id": "BUG-01",
+      "record_type": "bug_repro",
+      "title": "50ms 内双击建塔按钮触发双倍扣费导致金币跌为负数",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_01",
+      "level_seed": "SB-01-5101",
+      "timestamp_ms": 8400,
+      "persona": "first_day_novice",
+      "severity": "P0",
+      "category": "double_charge_economy",
+      "repro_steps": [
+        "进入 v2.0.0 场景 scene_01（初始金币 120G）。",
+        "对 S1 槽位购买 laser 炮塔（80G），紧接着在 dt_ms=30 内再次点击购买 S1。",
+        "观察结果：仅建成 1 座炮塔，但金币被双扣至 -40G，doubleChargeCount=1。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_01" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200 },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 30 }
+      ],
+      "expected_state": { "gold": 40, "towerCount": 1, "doubleChargeCount": 0 },
+      "actual_state": { "gold": -40, "towerCount": 1, "doubleChargeCount": 1 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'buy_tower' (deducts gold again when dt_ms < 60 on occupied slot)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-02",
+      "record_type": "bug_repro",
+      "title": "刷怪边界帧切换 3x 倍速导致波次漏刷 50% 敌兵",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_02",
+      "level_seed": "SB-02-5208",
+      "timestamp_ms": 22600,
+      "persona": "f2p_longterm",
+      "severity": "P0",
+      "category": "speed_spawn_skip",
+      "repro_steps": [
+        "进入 scene_02（配置 wave_enemies=4），在 S1 建造一座激光塔。",
+        "在刷怪边界帧触发 3x 倍速开波（speed=3, speedSwitchOnBoundary=true）。",
+        "检查刷怪计数：仅生成 2 个敌兵，missedSpawns=2。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_02" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200 },
+        { "type": "run_wave", "speed": 3, "speedSwitchOnBoundary": true }
+      ],
+      "expected_state": { "spawnedEnemies": 4, "missedSpawns": 0 },
+      "actual_state": { "spawnedEnemies": 2, "missedSpawns": 2 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'run_wave' (speedSwitchOnBoundary at 3x drops half of wave_enemies)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-03",
+      "record_type": "bug_repro",
+      "title": "战术暂停期间技能冷却计时器未冻结继续倒数归零",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_03",
+      "level_seed": "SB-03-5314",
+      "timestamp_ms": 31800,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "category": "pause_cooldown_leak",
+      "repro_steps": [
+        "进入 scene_03（初始技能冷却 skillCooldown=5s）。",
+        "点击暂停并等待 5 秒（pause_and_wait, seconds=5）。",
+        "观察冷却时间：v2.0.0 在暂停态将 skillCooldown 扣减至 0，cooldownLeaked=true。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_03" },
+        { "type": "pause_and_wait", "seconds": 5 }
+      ],
+      "expected_state": { "paused": true, "skillCooldown": 5, "cooldownLeaked": false },
+      "actual_state": { "paused": true, "skillCooldown": 0, "cooldownLeaked": true },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'pause_and_wait' (decrements skillCooldown while paused)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-04",
+      "record_type": "bug_repro",
+      "title": "出售 2 级炮塔全额退款 100% 违背 70% 折旧经济规则",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_04",
+      "level_seed": "SB-04-5422",
+      "timestamp_ms": 40500,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "category": "refund_economy_exploit",
+      "repro_steps": [
+        "进入 scene_04（初始金币 250G），建造 S1 激光塔（80G）并升级至 2 级（120G），总投入 200G，余额 50G。",
+        "出售 S1 炮塔（sell_tower）。",
+        "观察返还金币：v2.0.0 退还 200G（余额回到 250G），而非按 70% 退还 140G（余额 190G）。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_04" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200 },
+        { "type": "upgrade_tower", "slotId": "S1" },
+        { "type": "sell_tower", "slotId": "S1" }
+      ],
+      "expected_state": { "lastRefund": 140, "gold": 190, "towerCount": 0 },
+      "actual_state": { "lastRefund": 200, "gold": 250, "towerCount": 0 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'sell_tower' (refunds 100% totalSpent instead of 70%)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-05",
+      "record_type": "bug_repro",
+      "title": "军备十连抽卡出 SR 误重置 50 抽 SSR 保底计数器",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_05",
+      "level_seed": "SB-05-5539",
+      "timestamp_ms": 52900,
+      "persona": "mid_high_spender_sim",
+      "severity": "P0",
+      "category": "gacha_pity_reset_bug",
+      "repro_steps": [
+        "进入 scene_05（初始 1600 星晶，pityCounter=0）。",
+        "执行一次十连补给（gacha_10_pull，确定性结果含 1 SR + 9 R，无 SSR）。",
+        "检查保底进度：v2.0.0 因 SR 出货错误将 pityCounter 重置为 0，而非递增为 10。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_05" },
+        { "type": "gacha_10_pull" }
+      ],
+      "expected_state": { "gems": 0, "pityCounter": 10 },
+      "actual_state": { "gems": 0, "pityCounter": 0 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'gacha_10_pull' (resets pityCounter on hasSr || hasSsr)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-06",
+      "record_type": "bug_repro",
+      "title": "视口缩至 390x844 移动端竖屏导致底部商店与开波按钮重叠",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_06",
+      "level_seed": "SB-06-5641",
+      "timestamp_ms": 37400,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "category": "mobile_hud_overlap",
+      "repro_steps": [
+        "进入 scene_06（默认桌面视口 1280x720, dpr=1）。",
+        "将视口缩放至移动端竖屏 390x844 (dpr=2)。",
+        "检查布局碰撞标志：v2.0.0 触发 hudOverlap=true。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_06" },
+        { "type": "resize", "width": 390, "height": 844, "dpr": 2 }
+      ],
+      "expected_state": { "hudOverlap": false },
+      "actual_state": { "hudOverlap": true },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'resize' (marks hudOverlap=true on width < 480 due to non-responsive dock)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-07",
+      "record_type": "bug_repro",
+      "title": "localStorage 损坏 JSON 存档引发未降级 SyntaxError 启动崩溃",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_07",
+      "level_seed": "SB-07-5758",
+      "timestamp_ms": 4800,
+      "persona": "f2p_longterm",
+      "severity": "P0",
+      "category": "corrupted_storage_crash",
+      "repro_steps": [
+        "进入 scene_07 并向 load_storage 传入截断损坏 JSON '{broken_profile: 1'。",
+        "观察引擎启动状态：v2.0.0 进入 bootStatus='crashed' 且 lastError='SyntaxError'。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_07" },
+        { "type": "load_storage", "rawJson": "{broken_profile: 1" }
+      ],
+      "expected_state": { "bootStatus": "recovered_default", "lastError": null },
+      "actual_state": { "bootStatus": "crashed", "lastError": "SyntaxError" },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'load_storage' (crashes without default profile fallback)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-08",
+      "record_type": "bug_repro",
+      "title": "炮塔攻击冷却间隙执行升级导致有效 DPS 异常归零",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_08",
+      "level_seed": "SB-08-5862",
+      "timestamp_ms": 48200,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "category": "upgrade_cooldown_zero_dps",
+      "repro_steps": [
+        "进入 scene_08（初始 280G），在 S1 建造处于攻击冷却中的激光塔（midCooldown=true）。",
+        "立即点击升级 S1 至 2 级（upgrade_tower）。",
+        "检查炮塔输出：v2.0.0 将 effectiveDps 错置为 0 而非 45。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_08" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200, "midCooldown": true },
+        { "type": "upgrade_tower", "slotId": "S1", "midCooldown": true }
+      ],
+      "expected_state": { "effectiveDps": 45 },
+      "actual_state": { "effectiveDps": 0 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'upgrade_tower' (sets dps=0 when midCooldown is true)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-09",
+      "record_type": "bug_repro",
+      "title": "赛季通行证领奖动画帧内双击重复发放双倍星晶奖励",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_09",
+      "level_seed": "SB-09-5973",
+      "timestamp_ms": 59300,
+      "persona": "mid_high_spender_sim",
+      "severity": "P0",
+      "category": "duplicate_reward_claim",
+      "repro_steps": [
+        "进入 scene_09（初始 0 星晶）。",
+        "领取通行证 Tier 1（+200 星晶），在奖励动画帧内（inAnim=true）再次点击领取 Tier 1。",
+        "检查星晶余额：v2.0.0 发放 400 星晶，duplicateClaimCount=1。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_09" },
+        { "type": "claim_pass_tier", "tier": 1, "rewardGems": 200, "inAnim": false },
+        { "type": "claim_pass_tier", "tier": 1, "rewardGems": 200, "inAnim": true }
+      ],
+      "expected_state": { "gems": 200, "duplicateClaimCount": 0 },
+      "actual_state": { "gems": 400, "duplicateClaimCount": 1 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'claim_pass_tier' (bypasses passClaimedTiers when inAnim=true)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-10",
+      "record_type": "bug_repro",
+      "title": "重甲首领护甲高于炮塔攻击力时产生负伤害反而为首领回血",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "SB-10-6084",
+      "timestamp_ms": 62100,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "category": "negative_damage_heal",
+      "repro_steps": [
+        "进入 scene_10（重甲首领 HP=1000，Armor=40）。",
+        "以 25 攻击力击中首领（hit_boss, attack=25）。",
+        "观察首领血量：v2.0.0 计算 25-40=-15 导致 bossHp 飙升至 1015，negativeDamageHeal=true。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_10" },
+        { "type": "hit_boss", "attack": 25 }
+      ],
+      "expected_state": { "bossHp": 999, "negativeDamageHeal": false },
+      "actual_state": { "bossHp": 1015, "negativeDamageHeal": true },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'hit_boss' (omits Math.max(1, attack - armor))",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-11",
+      "record_type": "bug_repro",
+      "title": "高金币持仓通关利息未执行 50G 封顶上限导致经济溢出",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "SB-10-6084",
+      "timestamp_ms": 71500,
+      "persona": "f2p_longterm",
+      "severity": "P2",
+      "category": "interest_cap_overflow",
+      "repro_steps": [
+        "进入 scene_10（初始金币 1200G），建造 S1 激光塔（花费 80G，剩余 1120G）。",
+        "开启波次通关（run_wave, speed=1）。",
+        "检查利息发放额：v2.0.0 发放 112G，超出 50G 文档封顶上限。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_10" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "laser", "dt_ms": 200 },
+        { "type": "run_wave", "speed": 1 }
+      ],
+      "expected_state": { "interestGranted": 50, "gold": 1170 },
+      "actual_state": { "interestGranted": 112, "gold": 1232 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'run_wave' (interestGranted omits Math.min(50, ...))",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-12",
+      "record_type": "bug_repro",
+      "title": "第 11 关暗夜射程减益 0.8 切回第 3 关后发生跨关状态泄露",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_11",
+      "level_seed": "SB-11-6190",
+      "timestamp_ms": 83400,
+      "persona": "hardcore_strategy",
+      "severity": "P1",
+      "category": "cross_scene_debuff_leak",
+      "repro_steps": [
+        "进入 scene_11（range_multiplier=0.8 暗夜减益生效）。",
+        "直接切回常规关卡 scene_03（期望 range_multiplier=1.0）。",
+        "检查射程倍率：v2.0.0 仍残留 rangeMultiplier=0.8。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_11" },
+        { "type": "select_scene", "sceneId": "scene_03" }
+      ],
+      "expected_state": { "sceneId": "scene_03", "rangeMultiplier": 1.0 },
+      "actual_state": { "sceneId": "scene_03", "rangeMultiplier": 0.8 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:selectScene() (never resets rangeMultiplier back to 1.0)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-13",
+      "record_type": "bug_repro",
+      "title": "快速拖拽建塔绕过行进路径校验将炮塔非法落在 P1 路径格上",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_11",
+      "level_seed": "SB-11-6190",
+      "timestamp_ms": 77100,
+      "persona": "mobile_touch",
+      "severity": "P0",
+      "category": "invalid_path_placement",
+      "repro_steps": [
+        "进入 scene_11，确认 P1 属于 blocked_slots（敌兵行进路径）。",
+        "以快速拖拽标记（rapidDrag=true）向 P1 投放 laser 炮塔。",
+        "观察结果：v2.0.0 允许非法建造并置 pathBlockedInvalid=true，towerCount=1。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_11" },
+        { "type": "buy_tower", "slotId": "P1", "towerType": "laser", "rapidDrag": true }
+      ],
+      "expected_state": { "pathBlockedInvalid": false, "towerCount": 0 },
+      "actual_state": { "pathBlockedInvalid": true, "towerCount": 1 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'buy_tower' (rapidDrag skips blocked_slots rejection)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-14",
+      "record_type": "bug_repro",
+      "title": "终关无伤满血（10/10）通关因严格大于比较仅判 2 星",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_12",
+      "level_seed": "SB-12-6299",
+      "timestamp_ms": 90200,
+      "persona": "first_day_novice",
+      "severity": "P2",
+      "category": "star_rating_off_by_one",
+      "repro_steps": [
+        "进入 scene_12（maxLives=10），建造 S1 脉冲塔并开启波次无伤通关。",
+        "检查星级评定：lives=10 等于 maxLives=10，但 v2.0.0 仅授予 2 星。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_12" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200 },
+        { "type": "run_wave", "speed": 1 }
+      ],
+      "expected_state": { "status": "won", "lives": 10, "stars": 3 },
+      "actual_state": { "status": "won", "lives": 10, "stars": 2 },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'run_wave' (uses lives > maxLives instead of >=)",
+      "fix_verified_in": "v2.1.0"
+    },
+    {
+      "record_id": "BUG-15",
+      "record_type": "bug_repro",
+      "title": "终关胜利结算帧内并发点击重玩导致战役进度状态损坏",
+      "build_version": "v2.0.0",
+      "scene_id": "scene_12",
+      "level_seed": "SB-12-6299",
+      "timestamp_ms": 94100,
+      "persona": "first_day_novice",
+      "severity": "P0",
+      "category": "settlement_race_corruption",
+      "repro_steps": [
+        "进入 scene_12，建造炮塔并触发 run_wave 进入胜利结算帧（inSettlementFrame=true）。",
+        "在结算完成前并发点击 Retry（settlement_retry_click）。",
+        "检查状态：v2.0.0 变为 status='desynced' 且 victoryStateCorrupted=true。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_12" },
+        { "type": "buy_tower", "slotId": "S1", "towerType": "pulse", "dt_ms": 200 },
+        { "type": "run_wave", "speed": 1 },
+        { "type": "settlement_retry_click" }
+      ],
+      "expected_state": { "status": "won", "victoryStateCorrupted": false },
+      "actual_state": { "status": "desynced", "victoryStateCorrupted": true },
+      "root_cause_code_ref": "builds/v2.0.0/engine.js:case 'settlement_retry_click' (corrupts status during inSettlementFrame)",
+      "fix_verified_in": "v2.1.0"
+    }
+  ]
+}
